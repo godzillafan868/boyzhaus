@@ -43,25 +43,38 @@ nav a { padding: 10px 8px; color: var(--muted); text-decoration: none; font-weig
 nav a:hover, nav a[aria-current] { color: var(--text); }
 nav a[aria-current] { box-shadow: inset 0 -2px var(--pink); }
 
-.hero {
-  position: relative; isolation: isolate;
+.hidden-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Slides share one grid cell, so the tallest sets the height and nothing jumps. */
+.hero { position: relative; display: grid; }
+.slide {
+  grid-area: 1 / 1; position: relative; isolation: isolate;
   display: flex; align-items: flex-end;
   min-height: min(78vh, 720px);
-  padding: 120px var(--gutter) clamp(48px, 7vw, 96px);
+  padding: 120px var(--gutter) clamp(64px, 7vw, 96px);
+  opacity: 0; visibility: hidden; transition: opacity .7s, visibility .7s;
 }
-.hero > img {
+.slide.on { opacity: 1; visibility: visible; }
+.slide > img {
   position: absolute; z-index: -2; top: 0; right: 0;
   width: 78%; height: 100%; object-fit: cover; object-position: center 25%;
 }
-.hero::before {
+.slide::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(to top, var(--bg) 0%, transparent 38%),
     linear-gradient(to right, var(--bg) 22%, rgb(5 6 13 / .72) 42%, transparent 68%);
 }
 .hero-text { max-width: 540px; }
-.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; }
+.hero h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; }
 .hero p { margin: 14px 0 0; }
+.slide-controls { position: absolute; z-index: 1; left: calc(var(--gutter) - 5px); bottom: 14px; display: flex; align-items: center; }
+.slide-controls button { height: 44px; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.slide-controls button:hover { color: var(--text); }
+.dot { width: 40px; padding: 0 5px; }
+.dot::before { content: ""; display: block; height: 5px; border-radius: 3px; background: #6b7096; }
+.dot[aria-current]::before { background: var(--pink); }
+.pause { padding: 0 12px; font-size: .92rem !important; }
+
 .meta { color: var(--muted); }
 .play {
   display: inline-flex; align-items: center; gap: 10px;
@@ -72,7 +85,6 @@ nav a[aria-current] { box-shadow: inset 0 -2px var(--pink); }
 .play:hover { filter: brightness(1.15); }
 
 .row { padding: 14px 0 22px; }
-.rows .row:first-child { margin-top: -20px; position: relative; }
 .row-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 var(--gutter); }
 .row h2, .group h2, .featured-products h2 { font-size: 1.35rem; }
 .arrows { display: flex; gap: 4px; }
@@ -129,9 +141,9 @@ footer { margin-top: 40px; padding: 32px var(--gutter) 48px; color: var(--muted)
 footer p { margin: 0 0 4px; }
 
 @media (max-width: 700px) {
-  .hero { min-height: 0; padding: 0 var(--gutter) 40px; display: block; }
-  .hero > img { position: static; width: calc(100% + 2 * var(--gutter)); max-width: none; height: auto; aspect-ratio: 16 / 9; margin-left: calc(-1 * var(--gutter)); }
-  .hero::before { display: none; }
+  .slide { display: block; min-height: 0; padding: 0 var(--gutter) 68px; }
+  .slide > img { position: static; width: calc(100% + 2 * var(--gutter)); max-width: none; height: auto; aspect-ratio: 16 / 9; margin-left: calc(-1 * var(--gutter)); }
+  .slide::before { display: none; }
   .hero-text { padding-top: 20px; }
   .brand { font-size: 1.15rem; }
 }

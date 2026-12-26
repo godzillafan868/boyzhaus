@@ -2,32 +2,52 @@
 
 The site at https://theboyzhaus.com. GitHub Pages builds it with Jekyll each time the published branch is pushed.
 
-## Add a video
+## Add videos
 
-Create a file in `_videos/`. Its name becomes the address, so `ginger-beer.md` is at `/watch/ginger-beer/`.
+Everything on the site is listed in `videos.txt`:
 
-```yaml
----
-title: "Ginger Beer Review"
-youtube: "BGDjFBTj4I0"
-category: Peter Reviews
-date: 2026-12-25
-length: "13:07"
-description: "Optional. Shown under the player and in link previews."
----
+```
+# Petey's Thoughts
+https://www.youtube.com/watch?v=q099qQ7AFxE
+https://www.youtube.com/playlist?list=PLcSgK5KToFqe0AvgRGL7o-nAh__Fsmeph
 ```
 
-`youtube` is the part after `v=` in the video's address. Keep the quotes around it and around `title`, `length` and `description`. The video must be public or unlisted, with embedding allowed.
+Edit it, then commit and push. You can also edit it right on github.com. GitHub looks up each new video's title, date, length and description, then rebuilds the site. Progress shows on the repo's Actions tab.
 
-Optional lines:
+- **Move a video:** move its line under another category.
+- **Remove a video:** delete its line. This deletes its file in `_videos/`, including any edits you made there.
+- **Rename or reorder categories:** edit or move the `#` lines.
+- **Change the slideshow:** edit the links under `# Featured`. They must also be listed under a category.
 
-- `featured: true` puts the video at the top of the home page. Remove it from the old one first.
-- `vertical: true` gives a Short a tall player.
+Videos must be public or unlisted, with embedding allowed.
+
+After GitHub updates the site, run `git pull` before you edit on your computer again.
+
+### Change a title or description
+
+Edit the video's file in `_videos/`. Updates never overwrite your wording. Two optional lines:
+
+- `vertical: true` gives a Short a tall player. Links with `/shorts/` in them, and videos under `# Shorts`, get this when they are added.
 - `products: [some-id]` lists products under the video.
 
-## Categories
+## Automatic playlists
 
-Type a new category name in a video's file and it gets its own row. To set the order of the rows, edit `_data/categories.yml`.
+A playlist link in `videos.txt` is checked every day, so adding a video to the playlist on YouTube adds it to the site. This needs a one-time setup:
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project, turn on **YouTube Data API v3**, and create an API key under Credentials. Restrict the key to that API. It is free at this size.
+2. In the GitHub repo, go to Settings > Secrets and variables > Actions, and add a secret named `YOUTUBE_API_KEY`. Never put the key in a file here.
+3. In Settings > General, set the default branch to the one GitHub Pages publishes. Daily checks only run from the default branch.
+4. Add the playlist link to `videos.txt`.
+
+For an instant update, use Actions > Update videos > Run workflow. GitHub pauses daily checks after 60 days without activity in the repo; the same page has a button to turn them back on.
+
+## Run the update on your computer
+
+```
+python3 update_videos.py
+```
+
+Then commit and push the changes. Playlists need the key here too: `YOUTUBE_API_KEY=your-key python3 update_videos.py`.
 
 ## Products and Amazon links
 

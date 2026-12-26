@@ -21,4 +21,4 @@ plugins:
   - jekyll-sitemap
 
 future: true
-exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, videos.txt, update_videos.py, __pycache__]

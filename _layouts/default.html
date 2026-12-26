@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- assign featured = site.videos | where: "featured", true | first -%}
-  {%- assign share_id = page.youtube | default: featured.youtube -%}
+  {%- assign share_id = page.youtube | default: site.data.featured.first -%}
   {%- capture title -%}{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.tagline }}{% endif %}{%- endcapture -%}
   {%- assign description = page.description | default: site.description %}
   <title>{{ title | escape }}</title>

@@ -2,15 +2,28 @@
 layout: default
 ---
 {% assign newest = site.videos | sort: "date" | reverse %}
-{% assign hero = site.videos | where: "featured", true | first | default: newest.first %}
-<section class="hero">
-  <img src="https://i.ytimg.com/vi/{{ hero.youtube }}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ hero.youtube }}/hqdefault.jpg'">
-  <div class="hero-text">
-    <h1>{{ hero.title | escape }}</h1>
-    <p class="meta">{{ hero.date | date: "%Y" }}{% if hero.length %} · {{ hero.length }}{% endif %} · {{ hero.category | escape }}</p>
-    {% if hero.description %}<p>{{ hero.description | escape }}</p>{% endif %}
-    <a class="play" href="{{ hero.url | relative_url }}"><svg viewBox="0 0 10 12" width="13" height="16" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>Watch now</a>
+{% assign slides = "" | split: "" %}
+{% for id in site.data.featured %}{% assign video = site.videos | where: "youtube", id | first %}{% if video %}{% assign slides = slides | push: video %}{% endif %}{% endfor %}
+{% if slides.size == 0 %}{% assign slides = newest | slice: 0, 1 %}{% endif %}
+<h1 class="hidden-title">Boyzhaus+</h1>
+<section class="hero" aria-label="Featured videos">
+  {% for video in slides %}
+  <div class="slide{% if forloop.first %} on{% endif %}">
+    <img src="https://i.ytimg.com/vi/{{ video.youtube }}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ video.youtube }}/hqdefault.jpg'">
+    <div class="hero-text">
+      <h2>{{ video.title | escape }}</h2>
+      <p class="meta">{{ video.date | date: "%Y" }}{% if video.length %} · {{ video.length }}{% endif %} · {{ video.category | escape }}</p>
+      {% if video.description %}<p>{{ video.description | escape }}</p>{% endif %}
+      <a class="play" href="{{ video.url | relative_url }}"><svg viewBox="0 0 10 12" width="13" height="16" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>Watch now</a>
+    </div>
   </div>
+  {% endfor %}
+  {% if slides.size > 1 %}
+  <div class="slide-controls" hidden>
+    {% for video in slides %}<button type="button" class="dot" aria-label="Show {{ video.title | escape }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+    <button type="button" class="pause">Pause</button>
+  </div>
+  {% endif %}
 </section>
 {% include categories.html %}
 <div class="rows">

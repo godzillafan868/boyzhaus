@@ -1,0 +1,61 @@
+// The videos on Boyzhaus+. This is the only file you need to edit.
+//
+//   # Name          starts a category. The site shows them in this order.
+//   a YouTube link  adds that video to the category above it.
+//   a playlist link adds every video in the playlist, and keeps up with it.
+//   //              starts a note, like these lines.
+//
+// Featured is the slideshow at the top of the home page. Two or three is best.
+// A featured video must also be listed under a category.
+
+# Featured
+https://www.youtube.com/watch?v=Alc4XQN2NNA
+https://www.youtube.com/watch?v=Y34GVCEBMtY
+
+# Original Productions
+https://www.youtube.com/watch?v=Alc4XQN2NNA
+https://www.youtube.com/watch?v=YHhEAelr2kc
+https://www.youtube.com/watch?v=mNtxJj4mYhE
+https://www.youtube.com/watch?v=WdyTMI7bCVM
+https://www.youtube.com/watch?v=o6Jn2xKaQ_I
+https://www.youtube.com/watch?v=7h44Bvh6S3A
+https://www.youtube.com/watch?v=hHX2suWsf4w
+https://www.youtube.com/watch?v=FdaxGdG-1y8
+https://www.youtube.com/watch?v=hfrwqlDcEGQ
+https://www.youtube.com/watch?v=2E-yEmVydaE
+https://www.youtube.com/watch?v=7kZ5uZ3Iygg
+
+# Petey's Thoughts
+// Once the YouTube API key is set up (see README.md), remove the // from the next
+// line to pull in everything from the channel's "Peter Reviews" playlist.
+// https://www.youtube.com/playlist?list=PLcSgK5KToFqe0AvgRGL7o-nAh__Fsmeph
+https://www.youtube.com/watch?v=q099qQ7AFxE
+https://www.youtube.com/watch?v=973-1jPHgNA
+https://www.youtube.com/watch?v=LqaTBWn1z5k
+https://www.youtube.com/watch?v=4RnVmdc8vgM
+https://www.youtube.com/watch?v=Nw4kqHKDg9I
+https://www.youtube.com/watch?v=BGDjFBTj4I0
+
+# Extras
+https://www.youtube.com/watch?v=Y34GVCEBMtY
+https://www.youtube.com/watch?v=YZ8GgDYvRJA
+https://www.youtube.com/watch?v=4_GafsMoOT8
+https://www.youtube.com/watch?v=NsLAbWbqJ0s
+
+# The Vault
+https://www.youtube.com/watch?v=lb7GfCfWLPo
+https://www.youtube.com/watch?v=xD4m12mJceA
+https://www.youtube.com/watch?v=x3WmKSFok5I
+https://www.youtube.com/watch?v=kNeSkA0rs70
+https://www.youtube.com/watch?v=G-ssrCkSm1Q
+https://www.youtube.com/watch?v=EUJQ6RxQPtY
+https://www.youtube.com/watch?v=zaaJ0kh9zgI
+https://www.youtube.com/watch?v=BYoekkq9QcE
+
+# Shorts
+https://www.youtube.com/shorts/6fGncgaotQ0
+https://www.youtube.com/shorts/lmx6uvAfadM
+https://www.youtube.com/shorts/plQIXfYTpKY
+https://www.youtube.com/shorts/6EjK9AYuqtI
+https://www.youtube.com/shorts/Agp0CtynAP8
+https://www.youtube.com/shorts/FwvoFONNKf0

@@ -1,7 +1,6 @@
-# The order of the rows on the site. A category that a video uses but that is
-# missing from this list still gets a row, after these.
-- Original Productions
-- Peter Reviews
-- Extras
-- The Vault
-- Shorts
+# Written by update_videos.py. Edit videos.txt instead.
+- "Original Productions"
+- "Petey's Thoughts"
+- "Extras"
+- "The Vault"
+- "Shorts"

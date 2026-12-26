@@ -1,3 +1,32 @@
+// Home page slideshow. Moves on by itself every 8 seconds, but waits while the
+// visitor is pointing at it or tabbing through it, and stops once they pick a slide.
+const controls = document.querySelector(".slide-controls");
+if (controls) {
+  const hero = document.querySelector(".hero");
+  const slides = [...hero.querySelectorAll(".slide")];
+  const dots = [...controls.querySelectorAll(".dot")];
+  const pause = controls.querySelector(".pause");
+  let current = 0;
+  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (i) => {
+    current = i;
+    slides.forEach((slide, n) => slide.classList.toggle("on", n === i));
+    dots.forEach((dot, n) => n === i ? dot.setAttribute("aria-current", "true") : dot.removeAttribute("aria-current"));
+  };
+  const setPlaying = (on) => {
+    playing = on;
+    pause.textContent = on ? "Pause" : "Play";
+    pause.setAttribute("aria-label", on ? "Pause slideshow" : "Play slideshow");
+  };
+  dots.forEach((dot, i) => dot.addEventListener("click", () => { show(i); setPlaying(false); }));
+  pause.addEventListener("click", () => setPlaying(!playing));
+  setInterval(() => {
+    if (playing && !document.hidden && !hero.matches(":hover, :has(:focus-visible)")) show((current + 1) % slides.length);
+  }, 8000);
+  setPlaying(playing);
+  controls.hidden = false;
+}
+
 // Row arrows: shown only when a row has more cards than fit.
 document.querySelectorAll(".row").forEach((row) => {
   const track = row.querySelector(".track");
