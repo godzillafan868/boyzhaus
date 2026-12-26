@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="article">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.author %} · {{ page.author | escape }}{% endif %}</p>
+  {% if page.image %}<img class="lead" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">{% endif %}
+  {% include body.html text=content %}
+  <p><a href="{{ '/articles/' | relative_url }}">All articles</a></p>
+</article>

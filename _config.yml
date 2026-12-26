@@ -16,6 +16,8 @@ collections:
 defaults:
   - scope: { path: "", type: videos }
     values: { layout: video }
+  - scope: { path: "", type: posts }
+    values: { layout: article, permalink: "/articles/:title/" }
 
 plugins:
   - jekyll-sitemap

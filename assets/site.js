@@ -1,29 +1,27 @@
-// Home page slideshow. Moves on by itself every 8 seconds, but waits while the
-// visitor is pointing at it or tabbing through it, and stops once they pick a slide.
+// Home page slideshow. The current slide's marker is the timer: it fills up (see
+// .dot in style.css) and the next slide shows when it is full. The CSS freezes
+// it while the mouse is over the slideshow or someone is tabbing through it.
 const controls = document.querySelector(".slide-controls");
 if (controls) {
   const hero = document.querySelector(".hero");
   const slides = [...hero.querySelectorAll(".slide")];
   const dots = [...controls.querySelectorAll(".dot")];
   const pause = controls.querySelector(".pause");
-  let current = 0;
-  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const show = (i) => {
-    current = i;
     slides.forEach((slide, n) => slide.classList.toggle("on", n === i));
     dots.forEach((dot, n) => n === i ? dot.setAttribute("aria-current", "true") : dot.removeAttribute("aria-current"));
   };
   const setPlaying = (on) => {
-    playing = on;
+    hero.classList.toggle("playing", on);
     pause.textContent = on ? "Pause" : "Play";
     pause.setAttribute("aria-label", on ? "Pause slideshow" : "Play slideshow");
   };
-  dots.forEach((dot, i) => dot.addEventListener("click", () => { show(i); setPlaying(false); }));
-  pause.addEventListener("click", () => setPlaying(!playing));
-  setInterval(() => {
-    if (playing && !document.hidden && !hero.matches(":hover, :has(:focus-visible)")) show((current + 1) % slides.length);
-  }, 8000);
-  setPlaying(playing);
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => { show(i); setPlaying(false); });
+    dot.addEventListener("animationend", () => show((i + 1) % slides.length));
+  });
+  pause.addEventListener("click", () => setPlaying(!hero.classList.contains("playing")));
+  setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
   controls.hidden = false;
 }
 

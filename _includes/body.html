@@ -1,0 +1,19 @@
+{%- comment -%}
+  The text of a video or article. Amazon links are marked as paid links, and the
+  disclosure goes above the text when there are any. "affiliate: true" in the
+  file always shows the disclosure, and "affiliate: false" turns all this off.
+  Pass paid=true when the page has other paid links, such as products.
+{%- endcomment -%}
+{%- assign body = include.text -%}
+{%- assign paid = include.paid | default: false -%}
+{%- if page.affiliate != false -%}
+  {%- assign amazon = "https://www.amazon.,https://amazon.,https://smile.amazon.,https://link.amazon/,https://amzn.to/,https://a.co/" | split: "," -%}
+  {%- for start in amazon -%}
+    {%- capture plain -%}<a href="{{ start }}{%- endcapture -%}
+    {%- capture marked -%}<a rel="sponsored nofollow noopener" target="_blank" href="{{ start }}{%- endcapture -%}
+    {%- if body contains plain -%}{%- assign paid = true -%}{%- assign body = body | replace: plain, marked -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if page.affiliate == true -%}{%- assign paid = true -%}{%- endif -%}
+{% if paid %}{% include disclosure.html %}{% endif %}
+<div class="prose">{{ body }}</div>

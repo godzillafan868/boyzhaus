@@ -30,6 +30,25 @@ Edit the video's file in `_videos/`. Updates never overwrite your wording. Two o
 - `vertical: true` gives a Short a tall player. Links with `/shorts/` in them, and videos under `# Shorts`, get this when they are added.
 - `products: [some-id]` lists products under the video.
 
+To add your own text or links, write below the second `---`. The lines between the two `---` are settings, and a link there breaks the page:
+
+```
+---
+title: "Soda Tier List"
+youtube: "BGDjFBTj4I0"
+---
+
+Get the goggles: [Buy now on Amazon.com](https://link.amazon/B04XKGAG9)
+```
+
+## Write an article
+
+1. Copy `_posts/_template.md` and name the copy with the date and a short title: `_posts/2026-12-26-best-sodas.md`. The date at the start is required.
+2. Write below the second `---` in Markdown.
+3. Commit and push. The article appears at `/articles/best-sodas/`, and Articles appears in the menu.
+
+Optional settings: `author`, `description` (the preview text), and `image` with `image_alt` (a photo at the top). Put photos in `assets/articles/`. Add `published: false` to keep an article off the site while you work on it, but anyone can still read it in the repo if the repo is public.
+
 ## Automatic playlists
 
 A playlist link in `videos.txt` is checked every day, so adding a video to the playlist on YouTube adds it to the site. This needs a one-time setup:
@@ -53,7 +72,12 @@ Then commit and push the changes. Playlists need the key here too: `YOUTUBE_API_
 
 Add products to `_data/products.yml`, which has examples. The Shop link appears in the menu once there is at least one. Put the Amazon Associates tracking ID in `amazon_tag` in `_config.yml`.
 
-Amazon links are labeled as paid links, and pages that show them include Amazon's disclosure. Don't type in Amazon prices or copy Amazon's product photos: their program rules restrict both.
+You can also put an Amazon link straight into the text of a video or article. Either way, the site labels it as a paid link and adds "As an Amazon Associate I earn from qualifying purchases." to that page, so you never type it. To control it yourself, add one of these to the file's settings:
+
+- `affiliate: true` always shows the disclosure.
+- `affiliate: false` turns off the disclosure and the labels, for an Amazon link that doesn't earn anything.
+
+ Don't type in Amazon prices or copy Amazon's product photos: their program rules restrict both.
 
 ## Preview on your computer
 

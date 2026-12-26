@@ -1,0 +1,21 @@
+---
+layout: default
+title: Articles
+description: Articles from the Boyzhaus.
+permalink: /articles/
+---
+<div class="page">
+  <h1>Articles</h1>
+  {% for post in site.posts %}
+  <a class="article-link" href="{{ post.url | relative_url }}">
+    {% if post.image %}<img src="{{ post.image | relative_url }}" alt="" loading="lazy">{% endif %}
+    <span>
+      <strong>{{ post.title | escape }}</strong>
+      <span class="meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.author %} · {{ post.author | escape }}{% endif %}</span>
+      <span>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 220 | escape_once }}</span>
+    </span>
+  </a>
+  {% else %}
+  <p>Nothing published yet. <a href="{{ '/browse/' | relative_url }}">Watch something instead</a>.</p>
+  {% endfor %}
+</div>

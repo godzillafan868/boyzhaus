@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- assign share_id = page.youtube | default: site.data.featured.first -%}
   {%- capture title -%}{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.tagline }}{% endif %}{%- endcapture -%}
-  {%- assign description = page.description | default: site.description %}
+  {%- assign description = page.description -%}
+  {%- if page.layout == "article" -%}{%- assign description = page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 200 -%}{%- endif -%}
+  {%- assign description = description | default: site.description | strip_newlines | escape_once %}
   <title>{{ title | escape }}</title>
-  <meta name="description" content="{{ description | strip_newlines | escape }}">
+  <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ page.title | default: title | escape }}">
-  <meta property="og:description" content="{{ description | strip_newlines | escape }}">
+  <meta property="og:description" content="{{ description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% if share_id %}<meta property="og:image" content="https://i.ytimg.com/vi/{{ share_id }}/maxresdefault.jpg">
+  {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">{% elsif share_id %}<meta property="og:image" content="https://i.ytimg.com/vi/{{ share_id }}/maxresdefault.jpg">
   <meta name="twitter:card" content="summary_large_image">{% endif %}
   <meta name="theme-color" content="#05060d">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
   <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,8 +30,9 @@
     <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/logo.png' | relative_url }}" alt="" width="44" height="40">Boyzhaus+</a>
     <nav aria-label="Main">
       <a href="{{ '/browse/' | relative_url }}"{% if page.url == '/browse/' %} aria-current="page"{% endif %}>Browse</a>
+      {% if site.posts.size > 0 %}<a href="{{ '/articles/' | relative_url }}"{% if page.url == '/articles/' or page.layout == "article" %} aria-current="page"{% endif %}>Articles</a>{% endif %}
       {% if site.data.products.size > 0 %}<a href="{{ '/shop/' | relative_url }}"{% if page.url == '/shop/' %} aria-current="page"{% endif %}>Shop</a>{% endif %}
-      <a href="{{ site.youtube_channel }}" target="_blank" rel="noopener">YouTube</a>
+      <a class="wide-only" href="{{ site.youtube_channel }}" target="_blank" rel="noopener">YouTube</a>
     </nav>
   </header>
   <main id="main">
@@ -36,8 +40,8 @@
   </main>
   <footer>
     <p>{{ site.description }}</p>
-    <p>Boyzhaus+ is free, forever. Videos are hosted on YouTube.</p>
+    <p>Boyzhaus+ is free, forever. Videos are hosted on <a href="{{ site.youtube_channel }}" target="_blank" rel="noopener">YouTube</a>.</p>
   </footer>
-  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

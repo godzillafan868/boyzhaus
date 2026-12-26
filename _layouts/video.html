@@ -10,16 +10,15 @@ layout: default
   <h1>{{ page.title | escape }}</h1>
   <p class="meta">{{ page.date | date: "%Y" }}{% if page.length %} · {{ page.length }}{% endif %} · <a href="{{ '/browse/' | relative_url }}#{{ page.category | slugify }}">{{ page.category | escape }}</a> · <a href="https://www.youtube.com/watch?v={{ page.youtube }}" target="_blank" rel="noopener">Watch on YouTube</a></p>
   {% if page.description %}<p class="about">{{ page.description | escape }}</p>{% endif %}
-  {{ content }}
+  {% assign paid_products = false %}{% for id in page.products %}{% assign product = site.data.products | where: "id", id | first %}{% if product.asin or product.affiliate %}{% assign paid_products = true %}{% endif %}{% endfor %}
+  {% include body.html text=content paid=paid_products %}
 </article>
 {% if page.products.size > 0 %}
 <section class="featured-products">
   <h2>Featured in this video</h2>
-  {% assign paid = false %}
   <div class="products">
-  {% for id in page.products %}{% assign product = site.data.products | where: "id", id | first %}{% if product %}{% include product.html product=product %}{% if product.asin or product.affiliate %}{% assign paid = true %}{% endif %}{% endif %}{% endfor %}
+  {% for id in page.products %}{% assign product = site.data.products | where: "id", id | first %}{% if product %}{% include product.html product=product %}{% endif %}{% endfor %}
   </div>
-  {% if paid %}{% include disclosure.html %}{% endif %}
 </section>
 {% endif %}
 {% assign more = site.videos | where: "category", page.category | sort: "date" | reverse %}
