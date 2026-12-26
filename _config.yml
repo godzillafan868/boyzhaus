@@ -1,0 +1,24 @@
+title: Boyzhaus+
+tagline: Premiere Streaming Service
+description: Just a house full of boys smack-dab in the middle of Dad City.
+url: https://theboyzhaus.com
+youtube_channel: https://www.youtube.com/@boyzhaus
+
+# Your Amazon Associates tracking ID, for example: boyzhaus-20
+# It is added to every product in _data/products.yml that has an "asin".
+amazon_tag: ""
+
+collections:
+  videos:
+    output: true
+    permalink: /watch/:name/
+
+defaults:
+  - scope: { path: "", type: videos }
+    values: { layout: video }
+
+plugins:
+  - jekyll-sitemap
+
+future: true
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

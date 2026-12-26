@@ -1,0 +1,8 @@
+<a class="card" href="{{ include.video.url | relative_url }}">
+  <span class="thumb">
+    <img src="https://i.ytimg.com/vi/{{ include.video.youtube }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="270">
+    {% if include.video.length %}<span class="length">{{ include.video.length }}</span>{% endif %}
+  </span>
+  <span class="card-title">{{ include.video.title | escape }}</span>
+  <span class="card-year">{{ include.video.date | date: "%Y" }}</span>
+</a>

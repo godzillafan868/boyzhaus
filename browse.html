@@ -1,0 +1,18 @@
+---
+layout: default
+title: Browse
+permalink: /browse/
+---
+{% assign newest = site.videos | sort: "date" | reverse %}
+{% include categories.html %}
+<div class="page">
+  <h1>Browse</h1>
+  <label class="search">Search videos <input id="search" type="search" autocomplete="off"></label>
+  <p id="no-results" hidden>No videos match that search.</p>
+  {% for name in category_names %}{% assign list = newest | where: "category", name %}{% if list.size > 0 %}
+  <section class="group" id="{{ name | slugify }}">
+    <h2>{{ name | escape }}</h2>
+    <div class="grid">{% for video in list %}{% include card.html video=video %}{% endfor %}</div>
+  </section>
+  {% endif %}{% endfor %}
+</div>

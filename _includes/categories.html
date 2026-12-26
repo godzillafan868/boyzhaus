@@ -1,0 +1,6 @@
+{%- comment -%} Sets category_names: the listed categories, then any others in use. {%- endcomment -%}
+{%- assign category_names = site.data.categories -%}
+{%- assign in_use = site.videos | map: "category" | compact | uniq | sort -%}
+{%- for name in in_use -%}
+  {%- unless category_names contains name -%}{%- assign category_names = category_names | push: name -%}{%- endunless -%}
+{%- endfor -%}

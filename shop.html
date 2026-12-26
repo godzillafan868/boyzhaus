@@ -1,0 +1,16 @@
+---
+layout: default
+title: Shop
+description: Things from the videos, and things we sell.
+permalink: /shop/
+---
+<div class="page">
+  <h1>Shop</h1>
+  {% if site.data.products.size > 0 %}
+  {% assign paid = false %}{% for product in site.data.products %}{% if product.asin or product.affiliate %}{% assign paid = true %}{% endif %}{% endfor %}
+  {% if paid %}{% include disclosure.html %}{% endif %}
+  <div class="products">{% for product in site.data.products %}{% include product.html product=product %}{% endfor %}</div>
+  {% else %}
+  <p>The shelves are empty right now. <a href="{{ '/browse/' | relative_url }}">Watch something instead</a>.</p>
+  {% endif %}
+</div>

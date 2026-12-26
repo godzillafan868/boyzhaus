@@ -1,0 +1,24 @@
+# Products for the Shop page. The Shop link appears in the menu once there is
+# at least one product here. Remove the "# " from an example to use it.
+#
+# An Amazon item. "asin" is the 10-character code after /dp/ in its address.
+# - id: favorite-glass
+#   name: The glass from the video
+#   asin: B000000000
+#   note: One line on why you like it.
+#
+# An Amazon item using a short link copied from the Associates toolbar.
+# - id: bottle-opener
+#   name: Bottle opener
+#   url: https://amzn.to/xxxxxxx
+#   affiliate: true
+#
+# Something Peter sells himself (no Amazon disclosure needed).
+# - id: peter-shirt
+#   name: Peter's shirt
+#   url: https://example.com/shirt
+#   seller: Peter
+#   image: /assets/products/shirt.jpg
+#
+# To show a product under a video, add its id to that video's file:
+#   products: [favorite-glass, peter-shirt]

@@ -1,0 +1,12 @@
+{%- assign p = include.product -%}
+{%- assign link = p.url -%}
+{%- if p.asin -%}
+  {%- assign link = "https://www.amazon.com/dp/" | append: p.asin -%}
+  {%- if site.amazon_tag != "" -%}{%- assign link = link | append: "?tag=" | append: site.amazon_tag -%}{%- endif -%}
+{%- endif -%}
+<a class="product" href="{{ link | escape }}" target="_blank" rel="noopener{% if p.asin or p.affiliate %} sponsored nofollow{% endif %}">
+  {% if p.image %}<img src="{{ p.image | relative_url }}" alt="" loading="lazy">{% endif %}
+  <strong>{{ p.name | escape }}</strong>
+  {% if p.note %}<span>{{ p.note | escape }}</span>{% endif %}
+  <em>{% if p.asin or p.affiliate %}View on Amazon (paid link){% elsif p.seller %}Buy from {{ p.seller | escape }}{% else %}View product{% endif %}</em>
+</a>

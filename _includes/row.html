@@ -1,0 +1,12 @@
+<section class="row">
+  <div class="row-head">
+    <h2>{{ include.title | escape }}</h2>
+    <div class="arrows" hidden>
+      <button type="button" data-dir="-1" aria-label="Scroll {{ include.title | escape }} back">&#8249;</button>
+      <button type="button" data-dir="1" aria-label="Scroll {{ include.title | escape }} forward">&#8250;</button>
+    </div>
+  </div>
+  <div class="track">
+    {% for video in include.videos %}{% unless video.url == include.skip %}{% include card.html video=video %}{% endunless %}{% endfor %}
+  </div>
+</section>

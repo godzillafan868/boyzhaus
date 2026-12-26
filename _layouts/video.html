@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<article class="watch">
+  <div class="player{% if page.vertical %} vertical{% endif %}">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}?rel=0" title="{{ page.title | escape }}"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="meta">{{ page.date | date: "%Y" }}{% if page.length %} · {{ page.length }}{% endif %} · <a href="{{ '/browse/' | relative_url }}#{{ page.category | slugify }}">{{ page.category | escape }}</a> · <a href="https://www.youtube.com/watch?v={{ page.youtube }}" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  {% if page.description %}<p class="about">{{ page.description | escape }}</p>{% endif %}
+  {{ content }}
+</article>
+{% if page.products.size > 0 %}
+<section class="featured-products">
+  <h2>Featured in this video</h2>
+  {% assign paid = false %}
+  <div class="products">
+  {% for id in page.products %}{% assign product = site.data.products | where: "id", id | first %}{% if product %}{% include product.html product=product %}{% if product.asin or product.affiliate %}{% assign paid = true %}{% endif %}{% endif %}{% endfor %}
+  </div>
+  {% if paid %}{% include disclosure.html %}{% endif %}
+</section>
+{% endif %}
+{% assign more = site.videos | where: "category", page.category | sort: "date" | reverse %}
+{% if more.size > 1 %}{% capture heading %}More from {{ page.category }}{% endcapture %}{% include row.html title=heading videos=more skip=page.url %}
+{% else %}{% assign more = site.videos | sort: "date" | reverse %}{% include row.html title="More to watch" videos=more skip=page.url %}{% endif %}
